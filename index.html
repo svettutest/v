@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Открываю…</title>
+<style>body{font:18px/1.5 -apple-system,system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;color:#111;background:#fff}a{display:inline-block;margin-top:14px;padding:14px 24px;border-radius:12px;background:#111;color:#fff;text-decoration:none}</style></head>
+<body><div><div id="t">Открываю…</div><a id="a" hidden>Открыть</a></div>
+<script>
+(function(){
+  var OK=['efir.webinar-stars.com','t.me','svettutest.github.io','www.youtube.com','youtube.com','youtu.be'];
+  var h=location.hash.slice(1),i=h.indexOf('~'),path=h.slice(0,i),url='';
+  try{var b=atob(h.slice(i+1).replace(/-/g,'+').replace(/_/g,'/'));url=new TextDecoder().decode(Uint8Array.from(b,function(c){return c.charCodeAt(0)}));var u=new URL(url);if(u.protocol!=='https:'||OK.indexOf(u.hostname)<0)url=''}catch(e){url=''}
+  if(!url){document.getElementById('t').textContent='Ссылка не открылась. Вернись в бот и нажми кнопку ещё раз.';return}
+  var a=document.getElementById('a');a.href=url;
+  var gone=false,go=function(){if(gone)return;gone=true;location.replace(url)};
+  if(/^\/ev\/[A-Za-z0-9_-]{8,16}\/\d\/\d{1,15}\.[\w-]{8}$/.test(path)){try{fetch('https://efir.77-216-154-42.sslip.io'+path,{mode:'no-cors',redirect:'manual',keepalive:true,cache:'no-store'}).then(go,go)}catch(e){go()}}else go();
+  setTimeout(go,1200);setTimeout(function(){a.hidden=false},2500);
+})();
+</script></body></html>
